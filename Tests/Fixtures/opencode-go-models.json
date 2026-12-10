@@ -1,0 +1,65 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "canonical_id": "deepseek/deepseek-v4.1-flash-1017",
+      "family": "deepseek-flash",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+      "knowledge": "2025-05",
+      "release_date": "2026-10-17",
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0.15,
+            "cache": {
+              "read": 0.003
+            }
+          },
+          "output": {
+            "price": 0.6
+          }
+        }
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": ["low", "high", "max"]
+        },
+        "tools": {
+          "supported": true
+        },
+        "structured_output": true,
+        "temperature": true,
+        "top_p": true,
+        "top_k": true,
+        "system_updates": true,
+        "effort_updates": false
+      },
+      "modalities": {
+        "input": ["text", "image/jpeg", "image/png", "image/gif", "image/webp"],
+        "output": ["text"]
+      },
+      "go": {
+        "monthly_usage": {
+          "go": 100,
+          "go-plus": 200,
+          "go-teams": 105
+        }
+      }
+    },
+    {
+      "id": "opencode/grok-code",
+      "object": "model",
+      "created": 1796083200,
+      "owned_by": "opencode",
+      "context_length": 256000
+    }
+  ]
+}

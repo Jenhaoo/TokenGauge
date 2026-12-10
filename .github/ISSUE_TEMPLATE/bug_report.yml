@@ -1,0 +1,96 @@
+name: Bug report
+description: Report a reproducible problem with TokenGauge
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Do not include real credentials, tokens, API keys, account names, email addresses, device UDIDs, or provisioning profiles.** Replace them with placeholders such as `sk-EXAMPLE` or `example@example.com`. For security vulnerabilities, follow SECURITY.md instead of opening a public issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+      placeholder: When I refresh the Claude account, ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps so the issue can be reproduced.
+      placeholder: |
+        1. Open the dashboard
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TokenGauge version
+      description: Shown in Settings.
+      placeholder: "1.37"
+    validations:
+      required: true
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      placeholder: "27.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did this happen?
+      options:
+        - Physical device
+        - iOS Simulator
+        - Apple Watch
+        - Widget or Live Activity
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider (if relevant)
+      options:
+        - Not provider-specific
+        - Anthropic Claude
+        - OpenAI Codex
+        - Google Gemini
+        - DeepSeek
+        - OpenRouter
+        - Kimi
+        - Z.ai / GLM
+        - Alibaba Bailian
+        - OpenCode Go
+        - New API
+        - Custom site
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Remove all credentials and personal information before pasting.
+      render: shell
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, tokens, account names, and personal information from this report.
+          required: true

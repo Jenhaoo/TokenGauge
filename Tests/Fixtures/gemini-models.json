@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "name": "models/gemini-3.1-pro",
+      "displayName": "Gemini 3.1 Pro",
+      "description": "旗舰推理模型。",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-3-flash",
+      "displayName": "Gemini 3 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/embedding-001"
+    }
+  ]
+}

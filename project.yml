@@ -1,0 +1,272 @@
+name: TokenGauge
+options:
+  bundleIdPrefix: com.aiciz
+  deploymentTarget:
+    iOS: "27.2"
+    watchOS: "10.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "27.2"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+targets:
+  TokenGauge:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Core
+      - path: Features
+      - path: Providers
+      - path: Widget/Shared
+      - path: Support
+        excludes:
+          - Info.plist
+    dependencies:
+      - target: TokenGaugeWidgets
+        embed: true
+      - target: TokenGaugeWatch
+        embed: true
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: TokenGauge
+        CFBundleName: TokenGauge
+        CFBundleShortVersionString: "1.38"
+        CFBundleVersion: "39"
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aiciz.tokengauge
+            CFBundleURLSchemes:
+              - tokengauge
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: JSON 凭证
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.json
+        LSRequiresIPhoneOS: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.aiciz.tokengauge.refresh
+        NSFaceIDUsageDescription: 使用生物识别解锁 TokenGauge，保护你的额度与凭证。
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSupportsIndirectInputEvents: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge
+        PRODUCT_NAME: TokenGauge
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Config/TokenGauge.entitlements
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+  TokenGaugeWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes:
+          - Info.plist
+      - path: Features/AppIntents
+        excludes:
+          - QuotaQueryIntent.swift
+          - QuotaSnippetView.swift
+          - OpenAccountIntent.swift
+          - TokenGaugeShortcuts.swift
+      - path: Features/QuotaDisplay
+      - path: Features/LiveQuota
+        excludes:
+          - QuotaLiveActivityController.swift
+          - QuotaLiveActivityPolicy.swift
+      - path: Core/Models
+      - path: Core/Persistence/Persistence.swift
+      - path: Core/History/HistoryStore.swift
+      - path: Core/History/QuotaSample.swift
+      - path: Core/Security/KeychainStore.swift
+      - path: Core/Refresh/QuotaRefreshEngine.swift
+      - path: Core/Refresh/WidgetSnapshotWriter.swift
+      - path: Providers
+      - path: Support
+        excludes:
+          - Info.plist
+          - Assets.xcassets
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: TokenGauge
+        CFBundleShortVersionString: "1.38"
+        CFBundleVersion: "39"
+        CFBundleDevelopmentRegion: zh-Hans
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge.widgets
+        PRODUCT_NAME: TokenGaugeWidgets
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Config/TokenGaugeWidgets.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+  TokenGaugeWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: WatchApp
+        excludes:
+          - Info.plist
+      - path: WatchShared
+      - path: Widget/Shared
+        excludes:
+          - SmallQuotaWidgetView.swift
+          - MediumQuotaWidgetView.swift
+      - path: Core/Models
+      - path: Features/QuotaDisplay/QuotaDisplayMode.swift
+      - path: Features/QuotaDisplay/QuotaDisplayFormatter.swift
+      - path: Support/Format.swift
+      - path: Support/Localizable.xcstrings
+    dependencies:
+      - target: TokenGaugeWatchWidgets
+        embed: true
+    info:
+      path: WatchApp/Info.plist
+      properties:
+        CFBundleDisplayName: TokenGauge
+        CFBundleShortVersionString: "1.38"
+        CFBundleVersion: "39"
+        CFBundleDevelopmentRegion: zh-Hans
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.aiciz.tokengauge
+        TokenGaugeKeychainAccessGroup: $(AppIdentifierPrefix)com.aiciz.tokengauge.watch.shared
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aiciz.tokengauge
+            CFBundleURLSchemes:
+              - tokengauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge.watchkitapp
+        PRODUCT_NAME: TokenGaugeWatch
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Config/TokenGaugeWatch.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+  TokenGaugeWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: WatchWidget
+        excludes:
+          - Info.plist
+      - path: WatchShared
+      - path: Widget/Shared
+        excludes:
+          - SmallQuotaWidgetView.swift
+          - MediumQuotaWidgetView.swift
+      - path: Core/Models
+      - path: Features/QuotaDisplay/QuotaDisplayMode.swift
+      - path: Features/QuotaDisplay/QuotaDisplayFormatter.swift
+      - path: Support/Format.swift
+      - path: Support/Localizable.xcstrings
+    info:
+      path: WatchWidget/Info.plist
+      properties:
+        CFBundleDisplayName: TokenGauge
+        CFBundleShortVersionString: "1.38"
+        CFBundleVersion: "39"
+        CFBundleDevelopmentRegion: zh-Hans
+        TokenGaugeKeychainAccessGroup: $(AppIdentifierPrefix)com.aiciz.tokengauge.watch.shared
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge.watchkitapp.widgets
+        PRODUCT_NAME: TokenGaugeWatchWidgets
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Config/TokenGaugeWatchWidgets.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+  TokenGaugeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: TokenGauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+
+  TokenGaugeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: TokenGauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiciz.tokengauge.uitests
+        TEST_TARGET_NAME: TokenGauge
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+
+schemes:
+  TokenGauge:
+    build:
+      targets:
+        TokenGauge: all
+        TokenGaugeWidgets: all
+        TokenGaugeWatch: all
+        TokenGaugeTests: [test]
+        TokenGaugeUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TokenGaugeTests
+        - TokenGaugeUITests
+    archive:
+      config: Release

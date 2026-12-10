@@ -1,0 +1,71 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XCODE_APP="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$XCODE_APP"
+          xcodebuild -version
+
+      - name: Check iOS SDK
+        run: |
+          SDK_VERSION="$(xcodebuild -showsdks | sed -n 's/.*iphoneos\([0-9.]*\).*/\1/p' | sort -V | tail -1)"
+          echo "iOS SDK: $SDK_VERSION"
+          if [ -z "$SDK_VERSION" ] || ! awk -v v="$SDK_VERSION" 'BEGIN { exit !(v+0 >= 27.2) }'; then
+            echo "::error::Needs the iOS 27.2 SDK or newer; the runner has ${SDK_VERSION:-none}."
+            exit 1
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Release
+        run: |
+          xcodebuild \
+            -project TokenGauge.xcodeproj \
+            -scheme TokenGauge \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/TokenGauge.app build/Payload/
+          cd build
+          zip -qry TokenGauge.ipa Payload
+          shasum -a 256 TokenGauge.ipa | tee TokenGauge.ipa.sha256
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TokenGauge-ipa
+          path: |
+            build/TokenGauge.ipa
+            build/TokenGauge.ipa.sha256
+          if-no-files-found: error

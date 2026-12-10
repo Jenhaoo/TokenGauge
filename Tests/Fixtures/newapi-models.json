@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "claude-haiku-5-5",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "claude",
+      "supported_endpoint_types": ["anthropic", "openai"]
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "object": "model",
+      "created": 1626777600,
+      "owned_by": "claude"
+    },
+    {
+      "id": "bare-model",
+      "object": "model"
+    }
+  ]
+}

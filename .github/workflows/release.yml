@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XCODE_APP="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$XCODE_APP"
+          xcodebuild -version
+
+      - name: Check iOS SDK
+        run: |
+          SDK_VERSION="$(xcodebuild -showsdks | sed -n 's/.*iphoneos\([0-9.]*\).*/\1/p' | sort -V | tail -1)"
+          echo "iOS SDK: $SDK_VERSION"
+          if [ -z "$SDK_VERSION" ] || ! awk -v v="$SDK_VERSION" 'BEGIN { exit !(v+0 >= 27.2) }'; then
+            echo "::error::Needs the iOS 27.2 SDK or newer; the runner has ${SDK_VERSION:-none}."
+            exit 1
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Release
+        run: |
+          xcodebuild \
+            -project TokenGauge.xcodeproj \
+            -scheme TokenGauge \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA and verify version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          APP_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/DerivedData/Build/Products/Release-iphoneos/TokenGauge.app/Info.plist)"
+          if [ "$TAG" != "$APP_VERSION" ]; then
+            echo "::error::Tag v$TAG does not match the app version $APP_VERSION."
+            exit 1
+          fi
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/TokenGauge.app build/Payload/
+          cd build
+          zip -qry "TokenGauge-${TAG}.ipa" Payload
+          shasum -a 256 "TokenGauge-${TAG}.ipa" | tee "TokenGauge-${TAG}.ipa.sha256"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: TokenGauge ${{ github.ref_name }}
+          body: |
+            IPA built from ${{ github.ref_name }}.
+
+            See CHANGELOG.md for the changes in this release.
+          files: |
+            build/TokenGauge-*.ipa
+            build/TokenGauge-*.ipa.sha256
+          fail_on_unmatched_files: true

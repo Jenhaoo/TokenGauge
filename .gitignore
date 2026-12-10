@@ -1,0 +1,13 @@
+DerivedData*/
+build/
+.build/
+.swiftpm/
+*.ipa
+*.xcuserstate
+*.xccheckout
+*.xcresult
+xcuserdata/
+.DS_Store
+.verify/
+.refdocs/
+Integration.local.json

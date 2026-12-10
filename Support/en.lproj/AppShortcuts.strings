@@ -1,0 +1,5 @@
+"查看 \\(.applicationName) 额度" = "Check \\(.applicationName) quotas";
+"用 \\(.applicationName) 查额度" = "Check quotas with \\(.applicationName)";
+"刷新 \\(.applicationName) 额度" = "Refresh \\(.applicationName) quotas";
+"用 \\(.applicationName) 刷新额度" = "Refresh quotas with \\(.applicationName)";
+"在 \\(.applicationName) 打开账号" = "Open an account in \\(.applicationName)";
