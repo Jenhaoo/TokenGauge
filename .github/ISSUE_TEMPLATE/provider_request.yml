@@ -1,0 +1,16 @@
+name: Provider request
+description: Ask for a new AI provider to be supported
+title: "[Provider] "
+labels: ["enhancement", "provider"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name & website
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Quota API
+      description: Link to the usage/quota API docs if you know it. How does auth work (API key, OAuth, cookie)?
