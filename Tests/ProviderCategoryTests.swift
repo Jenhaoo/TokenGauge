@@ -19,6 +19,7 @@ final class ProviderCategoryTests: XCTestCase {
             .gemini: (.subscription, .windowQuota),
             .opencodeGo: (.subscription, .windowQuota),
             .deepseek: (.apiKey, .balance),
+            .deepinfra: (.apiKey, .balance),
             .kimi: (.apiKey, .usage),
             .zai: (.apiKey, .usage),
             .alibaba: (.apiKey, .usage),
@@ -27,7 +28,7 @@ final class ProviderCategoryTests: XCTestCase {
             .custom: (.gateway, .usage),
         ]
 
-        XCTAssertEqual(ProviderID.allCases.count, 11)
+        XCTAssertEqual(ProviderID.allCases.count, 12)
         XCTAssertEqual(expected.count, ProviderID.allCases.count)
         for provider in ProviderID.allCases {
             XCTAssertEqual(provider.category, expected[provider]?.0, "\(provider.rawValue) 分类不符")
@@ -43,7 +44,7 @@ final class ProviderCategoryTests: XCTestCase {
             ProviderID.allCases.filter { $0.category == category }
         }
 
-        XCTAssertEqual(groups.map(\.count), [4, 4, 3])
+        XCTAssertEqual(groups.map(\.count), [4, 5, 3])
         XCTAssertEqual(groups.flatMap { $0 }.count, ProviderID.allCases.count)
     }
 }

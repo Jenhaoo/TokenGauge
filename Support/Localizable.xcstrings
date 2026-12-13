@@ -6136,6 +6136,214 @@
           }
         }
       }
+    },
+    "DeepInfra 用量地址无效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The DeepInfra usage URL is invalid"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra 用量地址无效"
+          }
+        }
+      }
+    },
+    "DeepInfra 模型列表地址无效": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The DeepInfra model list URL is invalid"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra 模型列表地址无效"
+          }
+        }
+      }
+    },
+    "缺少 DeepInfra API Key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing DeepInfra API key"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "缺少 DeepInfra API Key"
+          }
+        }
+      }
+    },
+    "DeepInfra API Key 无效（HTTP 401）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepInfra rejected the API key (HTTP 401)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra API Key 无效（HTTP 401）"
+          }
+        }
+      }
+    },
+    "DeepInfra API Key 缺少 account:read 权限（HTTP 403）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The DeepInfra API key is missing the account:read scope (HTTP 403)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra API Key 缺少 account:read 权限（HTTP 403）"
+          }
+        }
+      }
+    },
+    "DeepInfra 响应里没有 checklist 余额信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The DeepInfra response contains no checklist balance data"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra 响应里没有 checklist 余额信息"
+          }
+        }
+      }
+    },
+    "DeepInfra 余额字段格式异常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The DeepInfra balance field has an unexpected format"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "DeepInfra 余额字段格式异常"
+          }
+        }
+      }
+    },
+    "限定额度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoped credits"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "限定额度"
+          }
+        }
+      }
+    },
+    "账户状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account status"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "账户状态"
+          }
+        }
+      }
+    },
+    "已暂停": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspended"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "已暂停"
+          }
+        }
+      }
+    },
+    "在 deepinfra.com 控制台创建 API Key，并确保它具有 account:read 权限。余额以美元展示。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an API key in the DeepInfra console and make sure it has the account:read scope. Balances are shown in USD."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "在 deepinfra.com 控制台创建 API Key，并确保它具有 account:read 权限。余额以美元展示。"
+          }
+        }
+      }
+    },
+    "本期已用（已从余额扣除）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current period usage (already deducted from balance)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "本期已用（已从余额扣除）"
+          }
+        }
+      }
+    },
+    "余额来源": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance source"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "余额来源"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

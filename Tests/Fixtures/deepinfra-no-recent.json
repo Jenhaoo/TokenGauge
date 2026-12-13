@@ -1,0 +1,9 @@
+{
+  "uid": "user_789",
+  "email": "no-recent@example.com",
+  "checklist": {
+    "stripe_balance": -10,
+    "limit": 100,
+    "suspended": false
+  }
+}

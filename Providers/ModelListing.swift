@@ -13,6 +13,7 @@ enum ModelListingRegistry {
             CodexModelListing(),
             GeminiModelListing(),
             DeepSeekModelListing(),
+            DeepInfraModelListing(),
             OpenRouterModelListing(),
             KimiModelListing(),
             ZAIModelListing(),

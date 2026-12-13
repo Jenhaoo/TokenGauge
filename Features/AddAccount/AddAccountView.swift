@@ -527,6 +527,7 @@ struct AddAccountView: View {
     private var providerBaseURLDefault: String {
         switch provider {
         case .deepseek: DeepSeekBaseURL.defaultBaseURL.absoluteString
+        case .deepinfra: DeepInfraBaseURL.defaultBaseURL.absoluteString
         case .openrouter: OpenRouterBaseURL.defaultBaseURL.absoluteString
         case .zai: ZAIBaseURL.defaultBaseURL(region: zaiPlatform).absoluteString
         case .alibaba: AlibabaBaseURL.defaultModelsBaseURL(region: alibabaRegion).absoluteString
@@ -568,6 +569,7 @@ struct AddAccountView: View {
     private var secureFieldPlaceholder: String {
         switch provider {
         case .deepseek: "sk-…"
+        case .deepinfra: "DeepInfra API Key"
         case .openrouter: "OpenRouter Management Key"
         case .kimi: String(localized: "kimi-auth 会话令牌")
         case .zai: "Z.ai API Key"
@@ -592,6 +594,8 @@ struct AddAccountView: View {
                 : String(localized: "输入 Google AI Studio API Key。注意：Code Assist 配额通常需要 OAuth 登录凭证，API Key 可能被拒绝。")
         case .deepseek:
             String(localized: "在 platform.deepseek.com/api_keys 创建密钥。余额会按充值余额与赠送余额分开展示。")
+        case .deepinfra:
+            String(localized: "在 deepinfra.com 控制台创建 API Key，并确保它具有 account:read 权限。余额以美元展示。")
         case .openrouter:
             String(localized: "需要 Management Key（openrouter.ai/settings/management-keys）。普通 API Key 会被 403 拒绝，且 Management Key 不应长期存放。")
         case .kimi:

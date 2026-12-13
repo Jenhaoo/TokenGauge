@@ -15,7 +15,7 @@
   </p>
 </div>
 
-TokenGauge 把 Claude、Codex、Gemini、DeepSeek、OpenRouter、Kimi、Z.ai / GLM、阿里百炼、OpenCode Go、自建 New API 网关以及自定义站点的额度窗口集中到一个仪表盘里，支持同一供应商添加多个账号，并针对 iPhone Duo 的折叠形态做了双栏适配。
+TokenGauge 把 Claude、Codex、Gemini、DeepSeek、DeepInfra、OpenRouter、Kimi、Z.ai / GLM、阿里百炼、OpenCode Go、自建 New API 网关以及自定义站点的额度窗口集中到一个仪表盘里，支持同一供应商添加多个账号，并针对 iPhone Duo 的折叠形态做了双栏适配。
 
 所有数据都留在本机。TokenGauge 直接调用各供应商接口，凭证只写入钥匙串；没有后端、账号体系或统计分析。
 
@@ -40,10 +40,10 @@ TokenGauge 把 Claude、Codex、Gemini、DeepSeek、OpenRouter、Kimi、Z.ai / G
 ### 供应商与账号
 
 - 支持多账号：同一供应商的账号独立配置、独立刷新、分组显示。
-- 余额型供应商（DeepSeek、OpenRouter、New API）展示可用余额、充值/赠送或累计使用。
+- 余额型供应商（DeepSeek、DeepInfra、OpenRouter、New API）展示可用余额、充值/赠送或累计使用。
 - Claude 浏览器登录与 Codex 设备码登录复用 Claude Code / Codex CLI 的授权，token 只写入钥匙串；仍保留粘贴 JSON 与文件导入。
 - 从「文件」导入凭据：自动识别 `auth.json`、`.credentials.json` 与 `oauth_creds.json` 并预填，也支持「打开方式」导入。
-- DeepSeek、OpenRouter、Z.ai 与阿里百炼支持可选的 Base URL 覆盖，可指向自建镜像或代理；New API 的 Base URL 始终必填。
+- DeepSeek、DeepInfra、OpenRouter、Z.ai 与阿里百炼支持可选的 Base URL 覆盖，可指向自建镜像或代理；New API 的 Base URL 始终必填。
 - 首次启动显示空状态，引导添加第一个账号；无需示例数据即可直接进入添加流程。
 
 ### 小组件与系统集成
@@ -203,4 +203,4 @@ TokenGauge 以 [MIT License](LICENSE) 发布。
 - Xcode 工程由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 生成。
 - 使用 SwiftUI、WidgetKit、ActivityKit、App Intents、LocalAuthentication 与 WatchConnectivity 构建。
 - 行为准则基于 [Contributor Covenant](https://www.contributor-covenant.org/) 2.1。
-- TokenGauge 是独立项目，与 Anthropic、OpenAI、Google、DeepSeek、OpenRouter、Moonshot、Z.ai、阿里巴巴、OpenCode、New API 均无隶属关系。供应商名称与商标归各自所有者所有。
+- TokenGauge 是独立项目，与 Anthropic、OpenAI、Google、DeepSeek、DeepInfra、OpenRouter、Moonshot、Z.ai、阿里巴巴、OpenCode、New API 均无隶属关系。供应商名称与商标归各自所有者所有。
