@@ -82,7 +82,7 @@ struct QuotaAlertEvaluator {
                         QuotaAlert(
                             accountID: account.id,
                             accountName: account.name,
-                            windowTitle: window.title,
+                            windowTitle: window.displayTitle,
                             usedPercent: used,
                             resetAt: window.resetAt,
                             kind: .overLimit,
@@ -97,7 +97,7 @@ struct QuotaAlertEvaluator {
                         QuotaAlert(
                             accountID: account.id,
                             accountName: account.name,
-                            windowTitle: window.title,
+                            windowTitle: window.displayTitle,
                             usedPercent: used,
                             resetAt: window.resetAt,
                             kind: .threshold,

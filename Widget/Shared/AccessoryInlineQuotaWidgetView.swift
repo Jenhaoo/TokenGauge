@@ -24,7 +24,7 @@ struct AccessoryInlineQuotaWidgetView: View {
     private func inlineText(_ account: WidgetAccountSnapshot) -> String {
         let formatter = QuotaDisplayFormatter(mode: snapshot.effectiveDisplayMode)
         if let window = account.worstWindow {
-            var text = "\(account.name) \(window.title) \(formatter.percentText(forUsed: window.usedPercent))"
+            var text = "\(account.name) \(window.displayTitle) \(formatter.percentText(forUsed: window.usedPercent))"
             if let countdown = account.countdownText(now: now) {
                 text += " · \(countdown)"
             }

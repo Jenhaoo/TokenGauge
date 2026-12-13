@@ -53,7 +53,7 @@ enum Format {
         case .monthly: return String(localized: "月")
         case .time: return "MCP"
         case .model:
-            var label = window.title
+            var label = window.displayTitle
             for suffix in [String(localized: "每周窗口"), String(localized: "每周额度"), String(localized: "每周"), String(localized: "窗口"), String(localized: "额度")] {
                 label = label.replacingOccurrences(of: suffix, with: "")
             }

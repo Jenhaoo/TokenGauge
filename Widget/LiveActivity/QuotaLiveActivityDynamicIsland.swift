@@ -30,7 +30,7 @@ struct QuotaLiveActivityDynamicIsland {
             }
 
             DynamicIslandExpandedRegion(.center) {
-                Text(attributes.windowTitle)
+                Text(attributes.displayWindowTitle)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

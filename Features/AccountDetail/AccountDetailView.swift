@@ -152,7 +152,7 @@ struct AccountDetailView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(issue.kind.title)
                     .font(.subheadline.weight(.semibold))
-                Text(issue.message)
+                Text(issue.displayMessage)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Text(String(localized: "\(Format.relative(issue.occurredAt))尝试刷新；下方保留上一次成功数据。"))
@@ -248,10 +248,10 @@ struct AccountDetailView: View {
                 .font(.headline)
             ForEach(notes) { note in
                 HStack {
-                    Text(note.label)
+                    Text(note.displayLabel)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Text(note.value)
+                    Text(note.displayValue)
                         .fontWeight(.semibold)
                         .monospacedDigit()
                 }

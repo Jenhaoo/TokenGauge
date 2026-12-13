@@ -13,6 +13,11 @@ struct WidgetQuotaWindow: Codable, Hashable, Identifiable, Sendable {
         self.usedPercent = usedPercent
         self.resetAt = resetAt
     }
+
+    /// 标题在写入快照时已本地化；展示时按当前语言重新解析。
+    var displayTitle: String {
+        LocalizedSnapshotText.resolve(title)
+    }
 }
 
 /// 余额型账号的最小展示信息，不含任何凭证。

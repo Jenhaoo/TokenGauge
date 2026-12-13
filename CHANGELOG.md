@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 1.41 - 2026-12-13
+
+### Fixed
+
+- The English UI now re-localizes persisted quota window titles, Additional Info labels and values, and error messages when the app language changes. Standard window labels, the DeepSeek billing note, and the DeepInfra usage note no longer remain in Chinese.
+- Filled in the remaining English catalog entries so every localization key has a non-Chinese English value.
+
 ## 1.40 - 2026-12-13
 
 ### Fixed

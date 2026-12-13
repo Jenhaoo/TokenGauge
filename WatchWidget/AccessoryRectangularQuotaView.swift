@@ -17,7 +17,7 @@ struct AccessoryRectangularQuotaView: View {
             }
             if let window = account.worstWindow {
                 HStack(spacing: 4) {
-                    Text(window.title)
+                    Text(window.displayTitle)
                         .lineLimit(1)
                     Spacer(minLength: 2)
                     Text(QuotaDisplayFormatter(mode: displayMode).percentText(forUsed: window.usedPercent))

@@ -59,7 +59,7 @@ struct SmallQuotaWidgetView: View {
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
 
-            Text(String(localized: "\(window.title)\(snapshot.effectiveDisplayMode.title)"))
+            Text(String(localized: "\(window.displayTitle)\(snapshot.effectiveDisplayMode.title)"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
