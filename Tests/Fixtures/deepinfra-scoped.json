@@ -2,12 +2,13 @@
   "uid": "user_456",
   "email": null,
   "checklist": {
-    "stripe_balance": 12.5,
+    "stripe_balance": -10,
+    "recent": 6.11,
     "scoped_credits": [
       {
         "name": "Active credit",
         "granted_cents": 2000,
-        "remaining_cents": 1250,
+        "remaining_cents": 500,
         "granted_ts": 1760000000,
         "expired": false
       },

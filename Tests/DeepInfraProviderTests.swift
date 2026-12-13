@@ -4,38 +4,66 @@ import XCTest
 final class DeepInfraProviderTests: XCTestCase {
     // MARK: - 余额
 
-    func testNormalBalanceUsesAvailableFundsAndNotes() throws {
+    func testAvailableBalanceSubtractsUnbilledRecent() throws {
         let usage = try DeepInfraAdapter.usage(from: try fixtureResponse("deepinfra-me"))
 
         XCTAssertTrue(usage.windows.isEmpty)
         let balance = try XCTUnwrap(usage.balance)
-        XCTAssertEqual(balance.amount, Decimal(string: "42.5"))
+        // 真实账户校准：可用资金 10 − 未出账用量 6.11 = 3.89。
+        XCTAssertEqual(balance.amount, Decimal(string: "3.89"))
         XCTAssertEqual(balance.currency, "USD")
         XCTAssertNil(balance.total)
 
         let notes = noteValues(usage)
         XCTAssertEqual(
-            notes[String(localized: "本期已用")],
-            Format.money(Decimal(string: "6.25")!, currency: "USD")
+            notes[String(localized: "本期已用（已从余额扣除）")],
+            Format.money(Decimal(string: "6.11")!, currency: "USD")
         )
-        // 只累计未过期 credit 的剩余额度：500 分 = $5.00，已过期的 1500 分不计入。
-        XCTAssertEqual(
-            notes[String(localized: "限定额度")],
-            Format.money(Decimal(string: "5")!, currency: "USD")
-        )
-        XCTAssertNil(notes[String(localized: "账户状态")])
+        XCTAssertNil(notes[String(localized: "余额来源")])
+    }
+
+    func testAvailableBalanceWithoutRecentUsesStripeBalanceOnly() throws {
+        let usage = try DeepInfraAdapter.usage(from: try fixtureResponse("deepinfra-no-recent"))
+
+        let balance = try XCTUnwrap(usage.balance)
+        XCTAssertEqual(balance.amount, Decimal(string: "10"))
+        XCTAssertTrue(usage.notes.isEmpty)
     }
 
     func testPositiveStripeBalanceBecomesNegativeAvailableFunds() throws {
+        let response = HTTPResponse(
+            data: Data(#"{"checklist":{"stripe_balance":12.5}}"#.utf8),
+            statusCode: 200,
+            headers: [:]
+        )
+        let usage = try DeepInfraAdapter.usage(from: response)
+
+        XCTAssertEqual(usage.balance?.amount, Decimal(string: "-12.5"))
+    }
+
+    func testScopedCreditsTakePrecedenceAndUseCents() throws {
         let usage = try DeepInfraAdapter.usage(from: try fixtureResponse("deepinfra-scoped"))
 
         let balance = try XCTUnwrap(usage.balance)
-        XCTAssertEqual(balance.amount, Decimal(string: "-12.5"))
+        // 只累计未过期的 500 分 = $5.00；已过期的 900 分不计入，
+        // recent 6.11 也不在 scoped 路径中二次扣减。
+        XCTAssertEqual(balance.amount, Decimal(string: "5"))
         XCTAssertEqual(
-            noteValues(usage)[String(localized: "限定额度")],
-            Format.money(Decimal(string: "12.5")!, currency: "USD")
+            noteValues(usage)[String(localized: "余额来源")],
+            String(localized: "限定额度")
         )
-        XCTAssertNil(noteValues(usage)[String(localized: "本期已用")])
+        XCTAssertNil(noteValues(usage)[String(localized: "本期已用（已从余额扣除）")])
+    }
+
+    func testScopedCreditsConvertCentsToDollars() throws {
+        let response = HTTPResponse(
+            data: Data(#"{"checklist":{"stripe_balance":0,"scoped_credits":[{"remaining_cents":389,"expired":false}]}}"#.utf8),
+            statusCode: 200,
+            headers: [:]
+        )
+        let usage = try DeepInfraAdapter.usage(from: response)
+
+        XCTAssertEqual(usage.balance?.amount, Decimal(string: "3.89"))
     }
 
     // MARK: - 缺失字段与错误响应

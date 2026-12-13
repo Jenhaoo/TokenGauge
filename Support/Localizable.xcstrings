@@ -6249,22 +6249,6 @@
         }
       }
     },
-    "本期已用": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current period usage"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "new",
-            "value": "本期已用"
-          }
-        }
-      }
-    },
     "限定额度": {
       "localizations": {
         "en": {
@@ -6325,6 +6309,38 @@
           "stringUnit": {
             "state": "new",
             "value": "在 deepinfra.com 控制台创建 API Key，并确保它具有 account:read 权限。余额以美元展示。"
+          }
+        }
+      }
+    },
+    "本期已用（已从余额扣除）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current period usage (already deducted from balance)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "本期已用（已从余额扣除）"
+          }
+        }
+      }
+    },
+    "余额来源": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance source"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "余额来源"
           }
         }
       }

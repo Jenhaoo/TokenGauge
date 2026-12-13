@@ -42,8 +42,8 @@ targets:
       properties:
         CFBundleDisplayName: TokenGauge
         CFBundleName: TokenGauge
-        CFBundleShortVersionString: "1.39"
-        CFBundleVersion: "40"
+        CFBundleShortVersionString: "1.40"
+        CFBundleVersion: "41"
         CFBundleDevelopmentRegion: zh-Hans
         CFBundleURLTypes:
           - CFBundleURLName: com.aiciz.tokengauge
@@ -118,8 +118,8 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: TokenGauge
-        CFBundleShortVersionString: "1.39"
-        CFBundleVersion: "40"
+        CFBundleShortVersionString: "1.40"
+        CFBundleVersion: "41"
         CFBundleDevelopmentRegion: zh-Hans
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
@@ -158,8 +158,8 @@ targets:
       path: WatchApp/Info.plist
       properties:
         CFBundleDisplayName: TokenGauge
-        CFBundleShortVersionString: "1.39"
-        CFBundleVersion: "40"
+        CFBundleShortVersionString: "1.40"
+        CFBundleVersion: "41"
         CFBundleDevelopmentRegion: zh-Hans
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.aiciz.tokengauge
@@ -203,8 +203,8 @@ targets:
       path: WatchWidget/Info.plist
       properties:
         CFBundleDisplayName: TokenGauge
-        CFBundleShortVersionString: "1.39"
-        CFBundleVersion: "40"
+        CFBundleShortVersionString: "1.40"
+        CFBundleVersion: "41"
         CFBundleDevelopmentRegion: zh-Hans
         TokenGaugeKeychainAccessGroup: $(AppIdentifierPrefix)com.aiciz.tokengauge.watch.shared
         NSExtension:

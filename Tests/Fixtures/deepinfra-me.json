@@ -3,29 +3,9 @@
   "email": "dev@example.com",
   "email_verified": true,
   "checklist": {
-    "stripe_balance": -42.5,
-    "recent": 6.25,
+    "stripe_balance": -10,
+    "recent": 6.11,
     "limit": 100,
-    "suspended": false,
-    "scoped_credits": [
-      {
-        "name": "Qwen credit",
-        "granted_cents": 1000,
-        "remaining_cents": 500,
-        "granted_ts": 1760000000,
-        "expires_ts": 1790000000,
-        "expired": false,
-        "covers_everything": false
-      },
-      {
-        "name": "Expired credit",
-        "granted_cents": 2000,
-        "remaining_cents": 1500,
-        "granted_ts": 1760000000,
-        "expires_ts": 1765000000,
-        "expired": true,
-        "covers_everything": false
-      }
-    ]
+    "suspended": false
   }
 }

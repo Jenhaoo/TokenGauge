@@ -44,34 +44,40 @@ struct DeepInfraAdapter: ProviderAdapter {
             throw UsageError(.parsing, String(localized: "DeepInfra 余额字段格式异常"))
         }
 
-        // 官方文档：stripe_balance 为负表示可用资金，为正表示欠款。
-        // 因此取相反数作为可用余额展示；recent 是最近一张账单之后的未结用量，
-        // 文档没有说明它已计入 stripe_balance，这里只作为附加信息，不重复扣减。
-        let available = decimal(-stripeBalance)
+        // 文档：stripe_balance 为负表示可用资金，为正表示欠款；recent 是最近一张账单之后
+        // 尚未出账的用量。可用余额 = 可用资金 − 未出账用量，因此这里计算 -(stripe_balance + recent)。
+        // 若存在 scoped_credits，则直接使用未过期 remaining_cents 合计（单位：美分），
+        // 两条路径互斥，避免把 recent 或限定额度重复扣减。
+        let recent = JSONValue.double(checklist["recent"])
+            .flatMap { $0.isFinite ? max(0, $0) : nil }
+            .map { decimal($0) }
+        let scoped = checklist["scoped_credits"] as? [[String: Any]] ?? []
 
+        let available: Decimal
         var notes: [UsageNote] = []
-        if let recent = JSONValue.double(checklist["recent"]), recent.isFinite {
-            notes.append(
-                UsageNote(
-                    label: String(localized: "本期已用"),
-                    value: Format.money(decimal(recent), currency: "USD")
-                )
-            )
-        }
-        if let scoped = checklist["scoped_credits"] as? [[String: Any]] {
+        if !scoped.isEmpty {
             let remainingCents = scoped.reduce(0.0) { total, credit in
                 guard (credit["expired"] as? Bool) != true else { return total }
                 return total + (JSONValue.double(credit["remaining_cents"]) ?? 0)
             }
+            available = decimal(remainingCents) / 100
             if remainingCents > 0 {
                 notes.append(
+                    UsageNote(label: String(localized: "余额来源"), value: String(localized: "限定额度"))
+                )
+            }
+        } else {
+            available = -(decimal(stripeBalance) + (recent ?? 0))
+            if let recent {
+                notes.append(
                     UsageNote(
-                        label: String(localized: "限定额度"),
-                        value: Format.money(decimal(remainingCents / 100), currency: "USD")
+                        label: String(localized: "本期已用（已从余额扣除）"),
+                        value: Format.money(recent, currency: "USD")
                     )
                 )
             }
         }
+
         if (checklist["suspended"] as? Bool) == true {
             notes.append(
                 UsageNote(label: String(localized: "账户状态"), value: String(localized: "已暂停"))

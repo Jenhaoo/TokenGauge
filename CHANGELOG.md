@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 1.40 - 2026-12-13
+
+### Fixed
+
+- DeepInfra available balance now subtracts unbilled usage (`recent`) from the prepaid funds, matching the DeepInfra dashboard. When `scoped_credits` are present, their unexpired `remaining_cents` are used instead, without deducting `recent` a second time.
+
 ## 1.39 - 2026-12-13
 
 ### Added

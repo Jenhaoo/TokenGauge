@@ -96,6 +96,7 @@
 		436AC5C0E06F70B4A25DAF5D /* AccessoryInlineQuotaWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F200023E317797BAE2198A09 /* AccessoryInlineQuotaWidgetView.swift */; };
 		440EC4A71C5AFD844E3361E1 /* QuotaAccountEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E50D5FCCB70E48F79D91A20 /* QuotaAccountEntity.swift */; };
 		44106FDDD10AA71917BF94B2 /* DeepInfraBaseURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA9CCFC32BEDCC77C0138F5 /* DeepInfraBaseURL.swift */; };
+		447F03C806FCAD67413D87AC /* deepinfra-no-recent.json in Resources */ = {isa = PBXBuildFile; fileRef = 272BC5A985A61DB6D91FF6A0 /* deepinfra-no-recent.json */; };
 		44A6A6538208C96BCB763782 /* CustomAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812235124B7954FE4066F5EE /* CustomAdapter.swift */; };
 		45492CE9BBEC2D1238E2F969 /* QuotaWatchEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7017B25670ACF8E937BFD254 /* QuotaWatchEntryView.swift */; };
 		4594A0E799345F3F6BDE35D7 /* QuotaLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DA504928D02609876A0682 /* QuotaLiveActivityAttributes.swift */; };
@@ -437,6 +438,7 @@
 		24BE2E424B54BF1EEBFC78B7 /* QuotaLiveActivityPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaLiveActivityPolicy.swift; sourceTree = "<group>"; };
 		254080DC60C6BF05B4520E48 /* OpenRouterBaseURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterBaseURL.swift; sourceTree = "<group>"; };
 		262786CD0F3FBE0F5AF1E13D /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenView.swift; sourceTree = "<group>"; };
+		272BC5A985A61DB6D91FF6A0 /* deepinfra-no-recent.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "deepinfra-no-recent.json"; sourceTree = "<group>"; };
 		29A4193B8AA5EEDDBC9C8E34 /* CodexDeviceLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexDeviceLogin.swift; sourceTree = "<group>"; };
 		2D68FCB562A74762450512FC /* NewAPIBaseURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewAPIBaseURL.swift; sourceTree = "<group>"; };
 		2E0D4DD09AD448C498519285 /* QuotaSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaSample.swift; sourceTree = "<group>"; };
@@ -1116,6 +1118,7 @@
 				32D8A25532D68F18903F9813 /* anthropic-models.json */,
 				E2D6D244C4F719D283796861 /* deepinfra-me.json */,
 				1D5D68DD1A4733A6A25461D3 /* deepinfra-models.json */,
+				272BC5A985A61DB6D91FF6A0 /* deepinfra-no-recent.json */,
 				0175DFDCAF1F6D77D5B60191 /* deepinfra-scoped.json */,
 				43F11C03381AAC833356C4CB /* gemini-models.json */,
 				E034B987C4561070E4A4D06B /* malformed-models.json */,
@@ -1391,6 +1394,7 @@
 				EF57FF37254ADF2279BC527B /* anthropic-models.json in Resources */,
 				3CE8EFBA4F053B954A079716 /* deepinfra-me.json in Resources */,
 				6CFAF5712976F76B3A3E407C /* deepinfra-models.json in Resources */,
+				447F03C806FCAD67413D87AC /* deepinfra-no-recent.json in Resources */,
 				EAB1174C4850AB5F86E0E6AA /* deepinfra-scoped.json in Resources */,
 				C1B36E60A241BAE3210E381E /* gemini-models.json in Resources */,
 				FBE804AC453C57F2CEB3C8F1 /* malformed-models.json in Resources */,
