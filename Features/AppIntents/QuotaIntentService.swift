@@ -176,7 +176,7 @@ struct QuotaIntentService: Sendable {
     ) throws -> QuotaSummary {
         guard !isEmpty(snapshot.usage) else {
             if let issue = snapshot.issue {
-                throw QuotaIntentError.refreshFailed(account.name, issue.message)
+                throw QuotaIntentError.refreshFailed(account.name, issue.displayMessage)
             }
             throw QuotaIntentError.noData(account.name)
         }
@@ -189,9 +189,9 @@ struct QuotaIntentService: Sendable {
             if let display = formatter.displayPercent(forUsed: window.usedPercent) {
                 value = "\(displayMode.title) \(Int(display.rounded()))%"
             } else {
-                value = window.detail ?? "—"
+                value = window.displayDetail ?? "—"
             }
-            lines.append(QuotaSummaryLine(id: window.id, title: window.title, value: value))
+            lines.append(QuotaSummaryLine(id: window.id, title: window.displayTitle, value: value))
         }
 
         if let balance = snapshot.usage.balance {
@@ -222,7 +222,7 @@ struct QuotaIntentService: Sendable {
             }
         }
 
-        let footnote = snapshot.issue.map { String(localized: "上次刷新失败：\($0.message)") }
+        let footnote = snapshot.issue.map { String(localized: "上次刷新失败：\($0.displayMessage)") }
         let subtitle = snapshot.usage.plan ?? ""
 
         return QuotaSummary(

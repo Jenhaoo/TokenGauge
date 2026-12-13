@@ -46,7 +46,7 @@ private struct WatchWindowRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 4) {
-                Text(window.title)
+                Text(window.displayTitle)
                     .font(.headline)
                     .lineLimit(1)
                 Spacer(minLength: 4)

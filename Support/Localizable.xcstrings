@@ -1,13 +1,34 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
-    "%@": {},
+    "%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%@"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "new",
             "value": "%1$@ %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
           }
         }
       }
@@ -272,7 +293,22 @@
         }
       }
     },
-    "%lld": {},
+    "%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%lld"
+          }
+        }
+      }
+    },
     "%lld / %lld 次请求": {
       "localizations": {
         "en": {
@@ -541,7 +577,22 @@
         }
       }
     },
-    "%lld%%": {},
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
     "%lld分": {
       "localizations": {
         "en": {
@@ -744,7 +795,22 @@
         }
       }
     },
-    "Base URL": {},
+    "Base URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Base URL"
+          }
+        }
+      }
+    },
     "Base URL 不能为空": {
       "localizations": {
         "en": {
@@ -1035,7 +1101,22 @@
         }
       }
     },
-    "JSON": {},
+    "JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "JSON"
+          }
+        }
+      }
+    },
     "Kimi 响应缺少 FEATURE_CODING 额度": {
       "localizations": {
         "en": {
@@ -1276,7 +1357,22 @@
         }
       }
     },
-    "TokenGauge": {},
+    "TokenGauge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TokenGauge"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "TokenGauge"
+          }
+        }
+      }
+    },
     "TokenGauge 只在本机读取额度；可选通过 iCloud 钥匙串同步账号与凭证。": {
       "localizations": {
         "en": {
@@ -1373,8 +1469,38 @@
         }
       }
     },
-    "https://api.example.com": {},
-    "https://relay.example.com/v1": {},
+    "https://api.example.com": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://api.example.com"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "https://api.example.com"
+          }
+        }
+      }
+    },
+    "https://relay.example.com/v1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://relay.example.com/v1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "https://relay.example.com/v1"
+          }
+        }
+      }
+    },
     "iCloud 同步": {
       "localizations": {
         "en": {
@@ -1415,7 +1541,22 @@
         }
       }
     },
-    "·": {},
+    "·": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "·"
+          }
+        }
+      }
+    },
     "· %lld 个账号 · %lld 个模型": {
       "localizations": {
         "en": {
@@ -1432,7 +1573,22 @@
         }
       }
     },
-    "—": {},
+    "—": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "—"
+          }
+        }
+      }
+    },
     "、": {
       "localizations": {
         "en": {
@@ -6341,6 +6497,22 @@
           "stringUnit": {
             "state": "new",
             "value": "余额来源"
+          }
+        }
+      }
+    },
+    "凭证失效，请重新导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credentials expired. Please import them again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "凭证失效，请重新导入"
           }
         }
       }

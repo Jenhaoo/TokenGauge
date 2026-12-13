@@ -67,7 +67,7 @@ struct HistoryView: View {
                     )
                 ) {
                     ForEach(windowTitles, id: \.self) { title in
-                        Text(title).tag(title)
+                        Text(LocalizedSnapshotText.resolve(title)).tag(title)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -76,7 +76,7 @@ struct HistoryView: View {
                 HStack {
                     Text(String(localized: "窗口"))
                         .foregroundStyle(.secondary)
-                    Text(title)
+                    Text(LocalizedSnapshotText.resolve(title))
                         .fontWeight(.semibold)
                 }
                 .font(.subheadline)

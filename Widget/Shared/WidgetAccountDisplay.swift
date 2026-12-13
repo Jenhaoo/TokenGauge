@@ -14,7 +14,7 @@ extension WidgetAccountSnapshot {
 
     var windowTitleDisplay: String? {
         if let window = worstWindow {
-            return window.title
+            return window.displayTitle
         }
         return balance == nil ? nil : String(localized: "可用余额")
     }

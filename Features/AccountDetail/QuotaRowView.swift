@@ -15,7 +15,7 @@ struct QuotaRowView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text(window.title)
+            Text(window.displayTitle)
                 .font(.caption.weight(.medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

@@ -277,7 +277,7 @@ struct AccountRowView: View {
                         .foregroundStyle(.orange)
                         .lineLimit(1)
                 } else {
-                    Text(issue.message)
+                    Text(issue.displayMessage)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -331,7 +331,7 @@ struct AccountRowView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             } else {
-                Text(issue.message)
+                Text(issue.displayMessage)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

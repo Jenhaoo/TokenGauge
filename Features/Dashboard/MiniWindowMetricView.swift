@@ -48,7 +48,7 @@ struct MiniWindowMetricView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            String(localized: "\(window.title)，\(formatter.accessibilityText(forUsed: window.usedPercent))，\(Format.countdown(until: window.resetAt))")
+            String(localized: "\(window.displayTitle)，\(formatter.accessibilityText(forUsed: window.usedPercent))，\(Format.countdown(until: window.resetAt))")
         )
     }
 }

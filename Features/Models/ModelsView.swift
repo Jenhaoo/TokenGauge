@@ -499,7 +499,7 @@ private struct AccountModelSection: View {
                 Text(issue.kind.title)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.orange)
-                Text(issue.message)
+                Text(issue.displayMessage)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }

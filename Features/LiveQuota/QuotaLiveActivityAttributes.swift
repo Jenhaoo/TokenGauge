@@ -27,6 +27,11 @@ struct QuotaLiveActivityAttributes: ActivityAttributes {
         Self.cycleKey(accountID: accountID, windowID: windowID, resetAt: resetAt)
     }
 
+    /// 窗口标题在创建活动时已本地化；展示时按当前语言重新解析。
+    var displayWindowTitle: String {
+        LocalizedSnapshotText.resolve(windowTitle)
+    }
+
     static func cycleKey(accountID: UUID, windowID: String, resetAt: Date?) -> String {
         let resetStamp = resetAt.map { Int($0.timeIntervalSince1970.rounded()) } ?? 0
         return "\(accountID.uuidString)|\(windowID)|\(resetStamp)"

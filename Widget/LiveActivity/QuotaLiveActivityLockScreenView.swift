@@ -38,7 +38,7 @@ struct QuotaLiveActivityLockScreenView: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 } else {
-                    Text(attributes.windowTitle)
+                    Text(attributes.displayWindowTitle)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -93,7 +93,7 @@ struct QuotaLiveActivityLockScreenView: View {
             return String(localized: "额度实时活动，解锁后查看")
         }
         return String(
-            localized: "\(attributes.accountName) \(attributes.windowTitle)，\(formatter.accessibilityText(forUsed: state.usedPercent))，\(Format.countdown(until: attributes.resetAt))"
+            localized: "\(attributes.accountName) \(attributes.displayWindowTitle)，\(formatter.accessibilityText(forUsed: state.usedPercent))，\(Format.countdown(until: attributes.resetAt))"
         )
     }
 
