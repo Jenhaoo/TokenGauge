@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 1.39 - 2026-12-13
+
+### Added
+
+- DeepInfra provider for API-key accounts: shows the prepaid USD balance from `GET /v1/me?checklist=true`, reports the current billing-period usage and unexpired scoped credits, and lists models from the OpenAI-compatible `/v1/openai/models` endpoint. Optional Base URL overrides are supported.
+
 ## 1.38 - 2026-12-10
 
 ### Removed

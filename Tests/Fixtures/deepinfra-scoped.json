@@ -1,0 +1,23 @@
+{
+  "uid": "user_456",
+  "email": null,
+  "checklist": {
+    "stripe_balance": 12.5,
+    "scoped_credits": [
+      {
+        "name": "Active credit",
+        "granted_cents": 2000,
+        "remaining_cents": 1250,
+        "granted_ts": 1760000000,
+        "expired": false
+      },
+      {
+        "name": "Expired credit",
+        "granted_cents": 900,
+        "remaining_cents": 900,
+        "granted_ts": 1760000000,
+        "expired": true
+      }
+    ]
+  }
+}

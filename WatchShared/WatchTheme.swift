@@ -11,6 +11,7 @@ enum Theme {
         case .codex: Color(red: 0.10, green: 0.62, blue: 0.58)
         case .gemini: Color(red: 0.85, green: 0.60, blue: 0.16)
         case .deepseek: Color(red: 0.25, green: 0.38, blue: 0.94)
+        case .deepinfra: Color(red: 0.09, green: 0.50, blue: 0.86)
         case .openrouter: Color(red: 0.44, green: 0.32, blue: 0.94)
         case .kimi: Color(red: 0.20, green: 0.52, blue: 0.88)
         case .zai: Color(red: 0.26, green: 0.48, blue: 0.96)

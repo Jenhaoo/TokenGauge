@@ -1,0 +1,42 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen/Qwen3-32B",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "metadata": {
+        "description": "Qwen3 is a dense reasoning-capable model.",
+        "context_length": 40960,
+        "max_tokens": 40960,
+        "pricing": {
+          "input_tokens": 0.08,
+          "output_tokens": 0.28
+        },
+        "tags": ["chat", "reasoning"]
+      }
+    },
+    {
+      "id": "Lightricks/LTX-2.5-Fast",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "metadata": {
+        "description": "Video generation model.",
+        "context_length": null,
+        "max_tokens": null,
+        "pricing": {
+          "output_seconds": 0.09
+        },
+        "tags": ["video"]
+      }
+    },
+    {
+      "id": "bare-model",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra"
+    }
+  ]
+}

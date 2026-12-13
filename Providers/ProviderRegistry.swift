@@ -7,6 +7,7 @@ enum ProviderRegistry {
             CodexAdapter(),
             GeminiAdapter(),
             DeepSeekAdapter(),
+            DeepInfraAdapter(),
             OpenRouterAdapter(),
             KimiAdapter(),
             ZAIAdapter(),

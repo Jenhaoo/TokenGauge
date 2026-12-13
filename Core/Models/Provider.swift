@@ -24,6 +24,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
     case codex
     case gemini
     case deepseek
+    case deepinfra
     case openrouter
     case kimi
     case zai
@@ -40,6 +41,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         case .codex: "OpenAI Codex"
         case .gemini: "Google Gemini"
         case .deepseek: "DeepSeek"
+        case .deepinfra: "DeepInfra"
         case .openrouter: "OpenRouter"
         case .kimi: "Kimi (Moonshot)"
         case .zai: "Z.ai / GLM"
@@ -56,6 +58,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         case .codex: "Codex"
         case .gemini: "Gemini"
         case .deepseek: "DeepSeek"
+        case .deepinfra: "DeepInfra"
         case .openrouter: "OpenRouter"
         case .kimi: "Kimi"
         case .zai: "Z.ai"
@@ -73,6 +76,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         case .codex: "chevron.left.forwardslash.chevron.right"
         case .gemini: "sparkles"
         case .deepseek: "waveform.path.ecg.rectangle"
+        case .deepinfra: "cpu.fill"
         case .openrouter: "arrow.triangle.branch"
         case .kimi: "moon.stars.fill"
         case .zai: "square.grid.2x2.fill"
@@ -94,7 +98,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
         switch self {
         case .claude, .codex: .oauthJSON
         case .gemini: .oauthJSON
-        case .deepseek, .openrouter, .kimi, .zai, .alibaba, .opencodeGo, .newapi, .custom: .apiKey
+        case .deepseek, .deepinfra, .openrouter, .kimi, .zai, .alibaba, .opencodeGo, .newapi, .custom: .apiKey
         }
     }
 
@@ -102,14 +106,14 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
     var supportsMultipleAccounts: Bool { true }
 
     var hasBalance: Bool {
-        self == .deepseek || self == .openrouter || self == .newapi
+        self == .deepseek || self == .deepinfra || self == .openrouter || self == .newapi
     }
 
     /// 是否支持用自定义 Base URL 指向自建镜像/代理。
     /// Kimi 的用量与模型分属两个主机，订阅类账号的 OAuth 绑定官方端点，均不适用。
     var supportsBaseURLOverride: Bool {
         switch self {
-        case .deepseek, .openrouter, .zai, .alibaba: true
+        case .deepseek, .deepinfra, .openrouter, .zai, .alibaba: true
         default: false
         }
     }
@@ -118,7 +122,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
     var category: ProviderCategory {
         switch self {
         case .claude, .codex, .gemini, .opencodeGo: .subscription
-        case .deepseek, .kimi, .zai, .alibaba: .apiKey
+        case .deepseek, .deepinfra, .kimi, .zai, .alibaba: .apiKey
         case .openrouter, .newapi, .custom: .gateway
         }
     }
@@ -127,7 +131,7 @@ enum ProviderID: String, Codable, CaseIterable, Identifiable, Sendable {
     var quotaStyle: QuotaStyle {
         switch self {
         case .claude, .codex, .gemini, .opencodeGo: .windowQuota
-        case .deepseek, .openrouter, .newapi: .balance
+        case .deepseek, .deepinfra, .openrouter, .newapi: .balance
         case .kimi, .zai, .alibaba, .custom: .usage
         }
     }
