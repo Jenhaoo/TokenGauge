@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/iOS-27.2%2B-blue" alt="iOS 27.2+">
     <img src="https://img.shields.io/badge/Swift-6.0-orange" alt="Swift 6.0">
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-    <img src="https://img.shields.io/badge/release-1.37-blueviolet" alt="Release 1.37">
+    <img src="https://img.shields.io/badge/release-1.41-blueviolet" alt="Release 1.41">
     <a href="https://github.com/Jenhaoo/TokenGauge/actions/workflows/build.yml"><img src="https://github.com/Jenhaoo/TokenGauge/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   </p>
 </div>
@@ -61,6 +61,25 @@ Everything runs on the device. TokenGauge talks to provider APIs directly, store
 - Bilingual UI (Simplified Chinese and English) driven by a String Catalog; dates, amounts, and percentages follow the current locale.
 - Used vs. remaining display mode, dark app icon, and a configurable background refresh interval (30 / 60 / 120 / 240 minutes).
 - Usage history: 30 days of samples with per-window trend charts and an exhaustion estimate.
+
+## Supported providers
+
+All providers support multiple accounts, and credentials are stored only in the Keychain.
+
+| Provider | Category | Quota display | Notes |
+| --- | --- | --- | --- |
+| Anthropic Claude | Subscription | Window quota | Browser login or paste OAuth JSON |
+| OpenAI Codex | Subscription | Window quota | Device-code login or paste OAuth JSON |
+| Google Gemini | Subscription | Window quota | Paste Gemini CLI OAuth JSON |
+| OpenCode Go | Subscription | Window quota | API key |
+| DeepSeek | API key | Balance | Optional Base URL |
+| DeepInfra | API key | Balance | Optional Base URL; OpenAI-compatible model catalog |
+| Kimi (Moonshot) | API key | Usage | — |
+| Z.ai / GLM | API key | Usage | Optional Base URL |
+| Alibaba Bailian | API key | Usage | Optional Base URL |
+| OpenRouter | Gateway | Balance | Optional Base URL |
+| New API | Gateway | Balance | Base URL required (self-hosted) |
+| Custom sites | Gateway | — | OpenAI-compatible endpoint; no quota API (shows a neutral state) |
 
 ## Requirements
 

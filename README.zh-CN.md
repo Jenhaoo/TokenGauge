@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/iOS-27.2%2B-blue" alt="iOS 27.2+">
     <img src="https://img.shields.io/badge/Swift-6.0-orange" alt="Swift 6.0">
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-    <img src="https://img.shields.io/badge/release-1.37-blueviolet" alt="Release 1.37">
+    <img src="https://img.shields.io/badge/release-1.41-blueviolet" alt="Release 1.41">
     <a href="https://github.com/Jenhaoo/TokenGauge/actions/workflows/build.yml"><img src="https://github.com/Jenhaoo/TokenGauge/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   </p>
 </div>
@@ -61,6 +61,25 @@ TokenGauge 把 Claude、Codex、Gemini、DeepSeek、DeepInfra、OpenRouter、Kim
 - 中英双语界面：文案集中在 String Catalog，跟随系统语言切换；日期、金额与百分比按当前区域格式化。
 - 已用/剩余显示口径切换、夜间图标，以及可自定义的后台刷新间隔（30 / 60 / 120 / 240 分钟）。
 - 使用历史：保留最近 30 天采样，按窗口展示走势，并给出耗尽时间预估。
+
+## 支持的供应商与站点
+
+所有供应商都支持多账号，凭证只存钥匙串。
+
+| 供应商 | 分类 | 额度展示 | 说明 |
+| --- | --- | --- | --- |
+| Anthropic Claude | 订阅 | 窗口配额 | 浏览器登录或粘贴 OAuth JSON |
+| OpenAI Codex | 订阅 | 窗口配额 | 设备码登录或粘贴 OAuth JSON |
+| Google Gemini | 订阅 | 窗口配额 | 粘贴 Gemini CLI OAuth JSON |
+| OpenCode Go | 订阅 | 窗口配额 | API key |
+| DeepSeek | API Key | 余额 | 可选 Base URL |
+| DeepInfra | API Key | 余额 | 可选 Base URL；OpenAI 兼容模型目录 |
+| Kimi (Moonshot) | API Key | 用量 | — |
+| Z.ai / GLM | API Key | 用量 | 可选 Base URL |
+| 阿里百炼 | API Key | 用量 | 可选 Base URL |
+| OpenRouter | 聚合网关 | 余额 | 可选 Base URL |
+| New API | 聚合网关 | 余额 | Base URL 必填（自建） |
+| 自定义站点 | 聚合网关 | — | OpenAI 兼容端点；无额度接口（显示中性状态） |
 
 ## 环境要求
 
